@@ -15,7 +15,7 @@
 Summary: The libvirt virtualization API python2 binding
 Name: libvirt-python
 Version: 5.5.0
-Release: 1%{?dist}
+Release: 1
 Source0: http://libvirt.org/sources/python/%{name}-%{version}.tar.gz
 Url: http://libvirt.org
 License: LGPLv2+
