@@ -150,7 +150,5 @@ exit 1
 %endif
 
 %changelog
-
-* Fri Jul 19 2019 Huawei Technologies Co., Ltd. <xuyandong2@huawei.com> - 5.5.0-1
-- Update to 5.5.0 release, Initial package for OpenEuler.
-
+* Fri Jul 19 2019 openEuler Buildteam <buildteam@openeuler.org> - 5.5.0-1
+- Update to 5.5.0 release, Initial package for openEuler.
