@@ -1,16 +1,13 @@
 %define supported_platform 0
 
-%define _with_python2 1
-%define _with_python3 0
+%global with_python3 0
+%global with_python2 1
 %define py2_versioned_deps 1
 
-%{!?with_python2: %define with_python2 %{_with_python2}}
-%{!?with_python3: %define with_python3 %{_with_python3}}
-
-Summary: The libvirt virtualization API python2 binding
 Name: libvirt-python
 Version: 6.2.0
-Release: 1
+Release: 2
+Summary: The libvirt virtualization API python2 binding
 Source0: libvirt-python-6.2.0.tar
 Url: http://libvirt.org
 License: LGPLv2+
@@ -134,5 +131,7 @@ find examples -type f -exec chmod 0644 \{\} \;
 %endif
 
 %changelog
+* Mon May 24 2021 openstack-sig <openstack@openeuler.org>
+- Delete needless definition
 * Mon May 24 2021 openstack-sig <openstack@openeuler.org>
 - Package Spec generated
