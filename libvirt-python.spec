@@ -6,9 +6,10 @@
 
 Name: libvirt-python
 Version: 6.2.0
-Release: 2
+Release: 3
 Summary: The libvirt virtualization API python2 binding
-Source0: libvirt-python-6.2.0.tar
+Source0: libvirt-python-6.2.0.tar.gz
+Patch0: 0001-Revert-Drop-support-for-python-2.patch
 Url: http://libvirt.org
 License: LGPLv2+
 BuildRequires: libvirt-devel == %{version}
@@ -78,7 +79,7 @@ of recent versions of Linux (and other OSes).
 %endif
 
 %prep
-%setup -q
+%autosetup -p1
 
 find examples -type f -exec chmod 0644 \{\} \;
 
@@ -131,6 +132,8 @@ find examples -type f -exec chmod 0644 \{\} \;
 %endif
 
 %changelog
+* Sun Aug 8 2021 openstack-sig <openstack@openeuler.org>
+- Fix python2 support for libvirt-python
 * Mon May 24 2021 openstack-sig <openstack@openeuler.org>
 - Delete needless definition
 * Mon May 24 2021 openstack-sig <openstack@openeuler.org>
