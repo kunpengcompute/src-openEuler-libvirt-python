@@ -3,7 +3,7 @@
 Summary: The libvirt virtualization API python3 binding
 Name: libvirt-python
 Version: 6.2.0
-Release: 2
+Release: 3
 Source0: http://libvirt.org/sources/python/%{name}-%{version}.tar.gz
 Patch0000: setup-use-pytest-instead-of-nose-to-run-the-test-sui.patch
 Patch0001: spec-use-pytest-instead-of-nose.patch
@@ -11,6 +11,7 @@ Patch0002: Update-readme-to-mention-pytest-instead-of-nose.patch
 Patch0003: Fix-PY_SSIZE_T_CLEAN-deprecation-warning.patch
 Patch0004: Avoid-use-of-thread-function-deprecated-in-3.9.patch
 Patch0005: Replace-deprecated-PyEval_CallObject-with-PyObject_C.patch
+Patch0006: Avoid-truncating-python-version-number-when-running-.patch
 Url: http://libvirt.org
 License: LGPLv2+
 BuildRequires: libvirt-devel == %{version}
@@ -75,6 +76,9 @@ find examples -type f -exec chmod 0644 \{\} \;
 %{python3_sitearch}/*egg-info
 
 %changelog
+* Thu Mar 29 2022 yezengruan <yezengruan@huawei.com> - 6.2.0-3
+- Avoid truncating python version number when running sanity test
+
 * Tue Jan 11 2022 imxcc <xingchaochao@huawei.com> - 6.2.0-2
 - setup: use pytest instead of nose to run the test suite
 - spec: use pytest instead of nose
