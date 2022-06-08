@@ -76,7 +76,7 @@ find examples -type f -exec chmod 0644 \{\} \;
 %{python3_sitearch}/*egg-info
 
 %changelog
-* Thu Mar 29 2022 yezengruan <yezengruan@huawei.com> - 6.2.0-3
+* Tue Mar 29 2022 yezengruan <yezengruan@huawei.com> - 6.2.0-3
 - Avoid truncating python version number when running sanity test
 
 * Tue Jan 11 2022 imxcc <xingchaochao@huawei.com> - 6.2.0-2
