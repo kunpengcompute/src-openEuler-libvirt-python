@@ -3,7 +3,7 @@
 Summary: The libvirt virtualization API python3 binding
 Name: libvirt-python
 Version: 6.2.0
-Release: 4
+Release: 5
 Source0: http://libvirt.org/sources/python/%{name}-%{version}.tar.gz
 Patch0000: setup-use-pytest-instead-of-nose-to-run-the-test-sui.patch
 Patch0001: spec-use-pytest-instead-of-nose.patch
@@ -13,6 +13,7 @@ Patch0004: Avoid-use-of-thread-function-deprecated-in-3.9.patch
 Patch0005: Replace-deprecated-PyEval_CallObject-with-PyObject_C.patch
 Patch0006: Avoid-truncating-python-version-number-when-running-.patch
 Patch0007: Fix-the-invalid-operation-between-incompatible-types.patch
+Patch0008: Fix-string-formatting.patch
 Url: http://libvirt.org
 License: LGPLv2+
 BuildRequires: libvirt-devel == %{version}
@@ -77,6 +78,9 @@ find examples -type f -exec chmod 0644 \{\} \;
 %{python3_sitearch}/*egg-info
 
 %changelog
+* Tue Nov 29 2022 Qi Hao <qihao_yewu@cmss.chinamobile.com> - 6.2.0-5
+- generator: Fix string formatting
+
 * Fri Nov 25 2022 Qi Hao <qihao_yewu@cmss.chinamobile.com> - 6.2.0-4
 - Fix the invalid "+" operation between incompatible types
 
