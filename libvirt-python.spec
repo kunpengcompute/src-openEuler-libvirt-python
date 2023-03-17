@@ -3,7 +3,7 @@
 Summary: The libvirt virtualization API python3 binding
 Name: libvirt-python
 Version: 6.2.0
-Release: 5
+Release: 6
 Source0: http://libvirt.org/sources/python/%{name}-%{version}.tar.gz
 Patch0000: setup-use-pytest-instead-of-nose-to-run-the-test-sui.patch
 Patch0001: spec-use-pytest-instead-of-nose.patch
@@ -14,6 +14,7 @@ Patch0005: Replace-deprecated-PyEval_CallObject-with-PyObject_C.patch
 Patch0006: Avoid-truncating-python-version-number-when-running-.patch
 Patch0007: Fix-the-invalid-operation-between-incompatible-types.patch
 Patch0008: Fix-string-formatting.patch
+Patch0009: Fix-BlockThreshold-Callback-argument-conversion-once.patch
 Url: http://libvirt.org
 License: LGPLv2+
 BuildRequires: libvirt-devel == %{version}
@@ -78,6 +79,9 @@ find examples -type f -exec chmod 0644 \{\} \;
 %{python3_sitearch}/*egg-info
 
 %changelog
+* Fri Apr 14 2023 Qi Hao <qihao_yewu@cmss.chinamobile.com> - 6.2.0-6
+- libvirt-override.c: Fix BlockThreshold Callback argument conversion
+
 * Tue Nov 29 2022 Qi Hao <qihao_yewu@cmss.chinamobile.com> - 6.2.0-5
 - generator: Fix string formatting
 
