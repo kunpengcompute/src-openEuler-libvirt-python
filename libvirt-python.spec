@@ -3,7 +3,7 @@
 Summary: The libvirt virtualization API python3 binding
 Name: libvirt-python
 Version: 6.2.0
-Release: 7
+Release: 8
 Source0: http://libvirt.org/sources/python/%{name}-%{version}.tar.gz
 Patch0000: setup-use-pytest-instead-of-nose-to-run-the-test-sui.patch
 Patch0001: spec-use-pytest-instead-of-nose.patch
@@ -15,6 +15,7 @@ Patch0006: Avoid-truncating-python-version-number-when-running-.patch
 Patch0007: Fix-the-invalid-operation-between-incompatible-types.patch
 Patch0008: Fix-string-formatting.patch
 Patch0009: Fix-BlockThreshold-Callback-argument-conversion-once.patch
+Patch0010: examples-event-test-Use-atexit-for-Python-3.patch
 Url: http://libvirt.org
 License: LGPLv2+
 BuildRequires: libvirt-devel == %{version}
@@ -80,6 +81,9 @@ find examples -type f -exec chmod 0644 \{\} \;
 %{python3_sitearch}/*egg-info
 
 %changelog
+* Mon Jul 17 2023 shechenglong <shechenglong@xfusion.com> - 6.2.0-8
+- examples: examples/event-test: Use atexit for Python 3
+
 * Thu May 11 2023 ChenYanpan <chenyanpan@xfusion.com> - 6.2.0-7
 - add BuildRequires python3-libvirt to fix build failure
 
