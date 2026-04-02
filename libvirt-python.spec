@@ -1,16 +1,29 @@
 # -*- rpm-spec -*-
 
-Summary: The libvirt virtualization API python3 binding
+# This spec file assumes you are building on a Fedora or RHEL version
+# that's still supported by the vendor. It may work on other distros
+# or versions, but no effort will be made to ensure that going forward
+%define min_rhel 8
+%define min_fedora 33
+
+%if (0%{?fedora} && 0%{?fedora} >= %{min_fedora}) || (0%{?rhel} && 0%{?rhel} >= %{min_rhel})
+    %define supported_platform 1
+%else
+    %define supported_platform 0
+%endif
+
+Summary: .tar.gzThe libvirt virtualization API python3 binding
 Name: libvirt-python
-Version: 9.10.0
-Release: 2
-Source0: http://libvirt.org/sources/python/%{name}-%{version}.tar.gz
-Url: http://libvirt.org
-License: LGPLv2+
-BuildRequires: libvirt-devel
+Version: 10.10.0
+Release: 1%{?dist}
+Source0: https://libvirt.org/sources/python/%{name}-%{version}.tar.gz
+Url: https://libvirt.org
+License: LGPL-2.1-or-later
+BuildRequires: libvirt-devel == %{version}
 BuildRequires: python3-devel
 BuildRequires: python3-pytest
 BuildRequires: python3-lxml
+BuildRequires: python3-setuptools
 BuildRequires: gcc
 
 # Don't want provides for python shared objects
@@ -38,7 +51,7 @@ supplied by the libvirt library to use the virtualization capabilities
 of recent versions of Linux (and other OSes).
 
 %prep
-%autosetup -p1
+%setup -q
 
 # Unset execute bit for example scripts; it can introduce spurious
 # RPM dependencies, like /usr/bin/python3
@@ -52,11 +65,10 @@ find examples -type f -exec chmod 0644 \{\} \;
 %py3_install
 
 %check
-%{__python3} setup.py test
+%pytest
 
 %files -n python3-libvirt
-%defattr(-,root,root)
-%doc README COPYING examples/
+%doc ChangeLog AUTHORS README COPYING examples/
 %{python3_sitearch}/libvirt.py*
 %{python3_sitearch}/libvirtaio.py*
 %{python3_sitearch}/libvirt_qemu.py*
@@ -68,9 +80,7 @@ find examples -type f -exec chmod 0644 \{\} \;
 %{python3_sitearch}/libvirtmod*
 %{python3_sitearch}/*egg-info
 
-%changelog
-* Thu Mar 28 2024 mayunlong <mayunlong6@huawei.com> - 9.10.0-2
-- Delete BuildRequires python3-libvirt to fix build failure.
 
-* Thu Feb 29 2024 mayunlong <mayunlong6@huawei.com> - 9.10.0-1
-- Update to 9.10.0 release, Initial package for openEuler.
+%changelog
+* Thu Apr 02 2026 frankyj915 <yangjieyj.yang@huawei.com> - 10.10.0-1
+- Update to version 10.10.0
